@@ -77,6 +77,12 @@ class WakeUpAlarmLogicTest {
     assertTrue(AlarmTimeCalculator.matchesDismissPhrase(listOf("nghe thấy từ tắt nhé")))
     assertFalse(AlarmTimeCalculator.matchesDismissPhrase(listOf("xin chào buổi sáng")))
     assertFalse(AlarmTimeCalculator.matchesDismissPhrase(listOf("tôi biết rồi")))
+    assertFalse(
+      AlarmTimeCalculator.matchesDismissPhrase(listOf("tôi biết rồi", "tắt")),
+    )
+    assertTrue(
+      AlarmTimeCalculator.matchesDismissPhrase(listOf("tắt", "tôi biết rồi")),
+    )
     assertFalse(AlarmTimeCalculator.matchesDismissPhrase(listOf("bật đèn lên")))
     assertFalse(AlarmTimeCalculator.matchesDismissPhrase(emptyList()))
   }
