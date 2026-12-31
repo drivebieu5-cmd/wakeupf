@@ -134,11 +134,12 @@ object AlarmTimeCalculator {
   }
 
   /**
-   * Stops the alarm whenever a recognized Vietnamese sentence contains the word "tắt".
-   * Normalization removes accents, so "tắt" becomes the standalone word "tat".
+   * Stops the alarm whenever speech recognition hears "tắt" or the common
+   * misrecognition "tết". Match as a substring so punctuation and attached words
+   * do not prevent dismissal.
    */
   fun matchesDismissPhrase(candidates: List<String>): Boolean = candidates.any { raw ->
     val normalized = normalizeVietnamese(raw)
-    normalized.split(" ").any { word -> word == "tat" }
+    normalized.contains("tat") || normalized.contains("tet")
   }
 }
