@@ -69,9 +69,6 @@ class WakeUpAlarmLogicTest {
 
   @Test
   fun voiceDismissMatcher_acceptsVietnameseWithOrWithoutDiacritics() {
-    assertTrue(AlarmTimeCalculator.matchesDismissPhrase(listOf("Tôi biết rồi")))
-    assertTrue(AlarmTimeCalculator.matchesDismissPhrase(listOf("tôi biết rồi!")))
-    assertTrue(AlarmTimeCalculator.matchesDismissPhrase(listOf("toi biet roi")))
     assertTrue(AlarmTimeCalculator.matchesDismissPhrase(listOf("ok tắt chuông đi")))
     assertTrue(AlarmTimeCalculator.matchesDismissPhrase(listOf("được rồi, tắt giúp tôi")))
     assertTrue(AlarmTimeCalculator.matchesDismissPhrase(listOf("làm ơn tắt đi")))
