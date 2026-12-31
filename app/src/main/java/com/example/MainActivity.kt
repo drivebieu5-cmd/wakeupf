@@ -193,6 +193,14 @@ class MainActivity : ComponentActivity() {
                     settingsInitialSection = SettingsSection.SYSTEM
                     currentTab = WakeUpTab.SETTINGS
                   },
+                  onIncreaseClockSize = {
+                    val currentSize = state.appearanceSettings.clockSizeSp
+                    viewModel.saveAppearanceSettings(
+                      state.appearanceSettings.copy(
+                        clockSizeSp = (currentSize + 8f).coerceAtMost(108f),
+                      ),
+                    )
+                  },
                 )
                 WakeUpTab.ALARMS -> AlarmsScreen(
                   state = state,
