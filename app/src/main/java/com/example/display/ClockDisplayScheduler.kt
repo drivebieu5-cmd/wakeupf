@@ -26,20 +26,9 @@ object ClockDisplayScheduler {
     cancelAll(context)
     if (!settings.enabled || settings.mode == ClockDisplayMode.ALWAYS_ON) return
 
-    val activeEnd = ClockDisplayScheduleCalculator.findNextEndEvent(settings, nowMillis)
-    if (activeEnd != null) {
-      // Currently inside an active window: schedule the auto-off end boundary
-      scheduleBoundary(
-        context = context,
-        action = ACTION_END_DISPLAY,
-        requestCode = REQUEST_CODE_END,
-        triggerAtMillis = activeEnd.triggerMillis,
-        endMillis = activeEnd.triggerMillis,
-        windowRange = activeEnd.window.formattedRange,
-      )
-      return
-    }
-
+    // The clock is started at the next window boundary and stays on until
+    // the user closes it. While already inside a window, this schedules the
+    // next day's start rather than an automatic end boundary.
     val nextStart = ClockDisplayScheduleCalculator.findNextStartEvent(settings, nowMillis)
     if (nextStart != null) {
       scheduleBoundary(
@@ -47,10 +36,7 @@ object ClockDisplayScheduler {
         action = ACTION_START_DISPLAY,
         requestCode = REQUEST_CODE_START,
         triggerAtMillis = nextStart.triggerMillis,
-        endMillis = ClockDisplayScheduleCalculator.computeCurrentEndMillis(
-          nextStart.window,
-          nextStart.triggerMillis,
-        ),
+        endMillis = 0L,
         windowRange = nextStart.window.formattedRange,
       )
     }
