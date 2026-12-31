@@ -1,5 +1,6 @@
 package com.example.display
 
+import android.content.pm.ActivityInfo
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
@@ -80,6 +81,13 @@ class ClockDisplayActivity : ComponentActivity() {
     setContent {
       val state by repository.stateFlow.collectAsStateWithLifecycle(initialValue = WakeUpState())
       val displaySettings = state.clockDisplaySettings
+      LaunchedEffect(displaySettings.landscapeMode) {
+        requestedOrientation = if (displaySettings.landscapeMode) {
+          ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+        } else {
+          ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        }
+      }
       val stopSignal by ClockDisplayRuntimeState.stopSignal.collectAsStateWithLifecycle()
       val initialStopSignal = remember { stopSignal }
 
