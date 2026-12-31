@@ -23,6 +23,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Alarm
 import androidx.compose.material.icons.rounded.AlarmOff
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.WarningAmber
@@ -59,6 +60,7 @@ fun ClockHomeScreen(
   onToggleAlarm: (Int, Boolean) -> Unit,
   onOpenAlarms: () -> Unit,
   onOpenPermissions: () -> Unit,
+  onIncreaseClockSize: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   val appearance = state.appearanceSettings
@@ -195,6 +197,34 @@ fun ClockHomeScreen(
           .padding(vertical = 12.dp)
           .testTag("main_clock_display"),
       )
+
+      Surface(
+        onClick = onIncreaseClockSize,
+        shape = CircleShape,
+        color = appearance.accentColor.copy(alpha = 0.16f),
+        border = BorderStroke(1.dp, appearance.accentColor.copy(alpha = 0.42f)),
+        modifier = Modifier.testTag("increase_clock_size_button"),
+      ) {
+        Row(
+          modifier = Modifier.padding(horizontal = 16.dp, vertical = 9.dp),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+          Icon(
+            imageVector = Icons.Rounded.Add,
+            contentDescription = "Phóng to đồng hồ",
+            tint = appearance.accentColor,
+            modifier = Modifier.size(19.dp),
+          )
+          Text(
+            text = "Phóng to",
+            style = MaterialTheme.typography.labelMedium.copy(
+              color = appearance.accentColor,
+              fontWeight = FontWeight.SemiBold,
+            ),
+          )
+        }
+      }
 
       Spacer(modifier = Modifier.height(56.dp))
 
