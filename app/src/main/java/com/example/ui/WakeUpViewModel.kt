@@ -17,7 +17,6 @@ import com.example.data.VolumeSettings
 import com.example.data.WakeUpRepository
 import com.example.data.WakeUpState
 import com.example.display.ClockDisplayScheduler
-import java.util.Calendar
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -215,22 +214,12 @@ class WakeUpViewModel(application: Application) : AndroidViewModel(application) 
   }
 
   fun openClockDisplayPreview() {
-    val now = System.currentTimeMillis()
-    val calendar = Calendar.getInstance().apply { timeInMillis = now }
-    val minutesNow = calendar.get(Calendar.HOUR_OF_DAY) * 60 + calendar.get(Calendar.MINUTE)
-    val endMillis = if (minutesNow in (5 * 60) until (7 * 60)) {
-      calendar.set(Calendar.HOUR_OF_DAY, 7)
-      calendar.set(Calendar.MINUTE, 0)
-      calendar.set(Calendar.SECOND, 0)
-      calendar.set(Calendar.MILLISECOND, 0)
-      calendar.timeInMillis
-    } else {
-      now + 30 * 60 * 1000L
-    }
+    // Manual preview stays on until the user taps the close control.
+    // The independent 05:00–07:00 schedule is handled by ClockDisplayScheduler.
     ClockDisplayScheduler.launchDisplayActivity(
       context = getApplication(),
-      endMillis = endMillis,
-      windowRange = if (minutesNow in (5 * 60) until (7 * 60)) "05:00 – 07:00" else "Tự tắt sau 30 phút",
+      endMillis = 0L,
+      windowRange = "Mở liên tục · chạm Đóng để tắt",
       isPreview = true,
     )
   }
