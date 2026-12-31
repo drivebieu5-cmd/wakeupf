@@ -334,6 +334,53 @@ fun SettingsDisplayTab(
 
     // Separate visual style & brightness for Display Clock Mode
     SectionCard(title = "Giao diện và độ sáng riêng") {
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+      ) {
+        Column(modifier = Modifier.weight(1f)) {
+          Text("Chế độ xem ngang", style = MaterialTheme.typography.bodyLarge)
+          Text(
+            "Xoay đồng hồ nằm ngang khi đặt điện thoại nằm ngang.",
+            style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+          )
+        }
+        Switch(
+          checked = settings.landscapeMode,
+          onCheckedChange = { onUpdateSettings(settings.copy(landscapeMode = it)) },
+          modifier = Modifier.testTag("display_landscape_switch"),
+        )
+      }
+
+      Spacer(modifier = Modifier.height(14.dp))
+      Text("Màu số đồng hồ", style = MaterialTheme.typography.bodyLarge)
+      Spacer(modifier = Modifier.height(8.dp))
+      FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+      ) {
+        ThemePresets.textColors.forEach { (label, argb) ->
+          val selected = settings.textColorArgb == argb
+          Box(
+            modifier = Modifier
+              .size(42.dp)
+              .clip(RoundedCornerShape(50))
+              .background(Color(argb))
+              .clickable { onUpdateSettings(settings.copy(textColorArgb = argb)) }
+              .testTag("display_digit_color_$label"),
+            contentAlignment = Alignment.Center,
+          ) {
+            if (selected) {
+              Icon(Icons.Rounded.Check, contentDescription = label, tint = Color(argb).let { if (it.red + it.green + it.blue > 1.5f) Color.Black else Color.White })
+            }
+          }
+        }
+      }
+      Text(
+        "Ưu tiên màu dịu như vàng hổ phách hoặc xanh bạc hà để tránh ánh trắng chói.",
+        style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+      )
       // Live mini preview
       Surface(
         modifier = Modifier
@@ -394,11 +441,11 @@ fun SettingsDisplayTab(
       Slider(
         value = settings.brightnessPercent.toFloat(),
         onValueChange = { value ->
-          val snapped = ((value / 5f).roundToInt() * 5).coerceIn(5, 100)
+          val snapped = ((value / 5f).roundToInt() * 5).coerceIn(1, 100)
           onUpdateSettings(settings.copy(brightnessPercent = snapped))
         },
-        valueRange = 5f..100f,
-        steps = 18,
+        valueRange = 1f..100f,
+        steps = 19,
         modifier = Modifier.testTag("display_brightness_slider"),
       )
 
