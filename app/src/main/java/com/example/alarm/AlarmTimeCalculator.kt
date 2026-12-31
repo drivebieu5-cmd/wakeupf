@@ -121,7 +121,7 @@ object AlarmTimeCalculator {
   }
 
   /**
-   * Strips Vietnamese diacritics and punctuation to robustly match "Tôi biết rồi" voice commands.
+   * Strips Vietnamese diacritics and punctuation before matching voice commands.
    */
   fun normalizeVietnamese(input: String): String {
     val decomposed = Normalizer.normalize(input.lowercase(Locale.ROOT), Normalizer.Form.NFD)
@@ -134,20 +134,11 @@ object AlarmTimeCalculator {
   }
 
   /**
-   * Returns true if any recognition hypothesis matches the dismiss phrase "Tôi biết rồi".
+   * Stops the alarm whenever a recognized Vietnamese sentence contains the word "tắt".
+   * Normalization removes accents, so "tắt" becomes the standalone word "tat".
    */
-  fun matchesDismissPhrase(candidates: List<String>): Boolean {
-    val targetPhrases = listOf(
-      "toi biet roi",
-      "biet roi",
-      "toi biet",
-      "tat chuong",
-      "tat bao thuc",
-      "ngung chuong",
-    )
-    return candidates.any { raw ->
-      val normalized = normalizeVietnamese(raw)
-      targetPhrases.any { phrase -> normalized.contains(phrase) }
-    }
+  fun matchesDismissPhrase(candidates: List<String>): Boolean = candidates.any { raw ->
+    val normalized = normalizeVietnamese(raw)
+    normalized.split(" ").any { word -> word == "tat" }
   }
 }
