@@ -73,6 +73,7 @@ class WakeUpRepository(private val context: Context) {
     val DISP_IS_DARK = booleanPreferencesKey("display_is_dark_theme")
     val DISP_CLOCK_FONT = stringPreferencesKey("display_clock_font_id")
     val DISP_BRIGHTNESS = intPreferencesKey("display_brightness_percent")
+    val DISP_LANDSCAPE = booleanPreferencesKey("display_landscape_mode")
   }
 
   val stateFlow: Flow<WakeUpState> =
@@ -149,7 +150,8 @@ class WakeUpRepository(private val context: Context) {
       prefs[Keys.DISP_ACCENT_COLOR] = settings.accentColorArgb
       prefs[Keys.DISP_IS_DARK] = settings.isDarkTheme
       prefs[Keys.DISP_CLOCK_FONT] = settings.clockFontId
-      prefs[Keys.DISP_BRIGHTNESS] = settings.brightnessPercent.coerceIn(5, 100)
+      prefs[Keys.DISP_BRIGHTNESS] = settings.brightnessPercent.coerceIn(1, 100)
+      prefs[Keys.DISP_LANDSCAPE] = settings.landscapeMode
     }
   }
 
@@ -210,7 +212,8 @@ class WakeUpRepository(private val context: Context) {
         accentColorArgb = this[Keys.DISP_ACCENT_COLOR] ?: 0xFFFFB74D,
         isDarkTheme = this[Keys.DISP_IS_DARK] ?: true,
         clockFontId = this[Keys.DISP_CLOCK_FONT] ?: ClockFontOption.BARLOW_CONDENSED.id,
-        brightnessPercent = (this[Keys.DISP_BRIGHTNESS] ?: 35).coerceIn(5, 100),
+        brightnessPercent = (this[Keys.DISP_BRIGHTNESS] ?: 15).coerceIn(1, 100),
+        landscapeMode = this[Keys.DISP_LANDSCAPE] ?: false,
       ),
       voiceDismissEnabled = this[Keys.VOICE_DISMISS] ?: true,
     )
