@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">WAKE UP</string>
+    <string name="nav_clock">Đồng hồ</string>
+    <string name="nav_alarms">Báo thức</string>
+    <string name="nav_settings">Cài đặt</string>
+    <string name="alarm_default_label_1">Nhắc nhở lần 1</string>
+    <string name="alarm_default_label_2">Báo thức chính</string>
+    <string name="alarm_dismiss_button">TÔI BIẾT RỒI – TẮT CHUÔNG</string>
+    <string name="alarm_channel_name">Báo thức WAKE UP</string>
+    <string name="alarm_channel_desc">Thông báo ưu tiên cao khi đến giờ báo thức</string>
+    <string name="alarm_upcoming_channel_name">Trạng thái báo thức</string>
+    <string name="alarm_ringing_title">Báo thức đang reo</string>
+    <string name="alarm_voice_hint">Nói: \"Tôi biết rồi\" để tắt chuông</string>
+</resources>

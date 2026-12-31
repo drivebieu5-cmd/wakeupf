@@ -1,0 +1,6 @@
+{
+  "name": "WAKE UP",
+  "description": "Đồng hồ điện tử thời gian thực và báo thức thông minh với nhạc chuông tùy chọn, âm lượng tăng dần, giao diện tùy biến và tắt chuông bằng giọng nói.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
