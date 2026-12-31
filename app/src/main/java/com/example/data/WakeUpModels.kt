@@ -291,7 +291,8 @@ data class ClockDisplaySettings(
   val accentColorArgb: Long = 0xFFFFB74D,
   val isDarkTheme: Boolean = true,
   val clockFontId: String = ClockFontOption.BARLOW_CONDENSED.id,
-  val brightnessPercent: Int = 35,
+  val brightnessPercent: Int = 15,
+  val landscapeMode: Boolean = false,
 ) {
   val backgroundColor: Color get() = Color(backgroundColorArgb)
   val textColor: Color get() = Color(textColorArgb)
