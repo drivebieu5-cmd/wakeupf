@@ -156,7 +156,7 @@ class ClockDisplayActivity : ComponentActivity() {
 
   private fun applyScreenBrightness(percent: Int) {
     val params = window.attributes
-    params.screenBrightness = (percent.coerceIn(5, 100) / 100f)
+    params.screenBrightness = (percent.coerceIn(1, 100) / 100f)
     window.attributes = params
   }
 
