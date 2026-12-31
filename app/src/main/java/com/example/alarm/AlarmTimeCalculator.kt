@@ -138,8 +138,11 @@ object AlarmTimeCalculator {
    * misrecognition "tết". Match as a substring so punctuation and attached words
    * do not prevent dismissal.
    */
-  fun matchesDismissPhrase(candidates: List<String>): Boolean = candidates.any { raw ->
-    val normalized = normalizeVietnamese(raw)
-    normalized.contains("tat") || normalized.contains("tet")
+  fun matchesDismissPhrase(candidates: List<String>): Boolean {
+    // Android returns alternative hypotheses after the primary result. Never
+    // dismiss because a lower-confidence alternative happens to contain tat/tet.
+    val primary = candidates.firstOrNull() ?: return false
+    val normalized = normalizeVietnamese(primary)
+    return normalized.contains("tat") || normalized.contains("tet")
   }
 }
