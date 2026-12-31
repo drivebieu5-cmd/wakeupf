@@ -201,7 +201,7 @@ class WakeUpRepository(private val context: Context) {
         fontWeightLevel = (this[Keys.FONT_WEIGHT] ?: defaultApp.fontWeightLevel).coerceIn(0, 5),
       ),
       clockDisplaySettings = ClockDisplaySettings(
-        enabled = this[Keys.DISP_ENABLED] ?: false,
+        enabled = this[Keys.DISP_ENABLED] ?: true,
         mode = ClockDisplayMode.fromKey(this[Keys.DISP_MODE]),
         singleWindow = DisplayTimeWindow.deserializeList(this[Keys.DISP_SINGLE])
           .firstOrNull() ?: DisplayTimeWindow.defaultSingleWindow(),
