@@ -108,7 +108,7 @@ class ClockDisplayActivity : ComponentActivity() {
         while (isActive) {
           val now = System.currentTimeMillis()
           nowMillis = now
-          if (!isPreview && endMillis > 0L && now >= endMillis) {
+          if (endMillis > 0L && now >= endMillis) {
             dimAndReleaseDisplay()
             break
           }
