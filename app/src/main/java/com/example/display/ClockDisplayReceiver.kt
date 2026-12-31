@@ -116,8 +116,11 @@ class ClockDisplayReceiver : BroadcastReceiver() {
         else "Chạm để mở đồng hồ toàn màn hình",
       )
       .setPriority(NotificationCompat.PRIORITY_HIGH)
+      .setCategory(NotificationCompat.CATEGORY_ALARM)
       .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-      .setAutoCancel(true)
+      .setOngoing(true)
+      .setOnlyAlertOnce(true)
+      .setAutoCancel(false)
       .setContentIntent(pi)
       .setFullScreenIntent(pi, true)
       .build()
