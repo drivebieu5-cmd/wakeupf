@@ -46,22 +46,14 @@ class ClockDisplayReceiver : BroadcastReceiver() {
         when (action) {
           ClockDisplayScheduler.ACTION_START_DISPLAY -> {
             if (!displaySettings.enabled) return@launch
-            val endEvent = ClockDisplayScheduleCalculator.findNextEndEvent(displaySettings, now)
-            val endMillis = endEvent?.triggerMillis
-              ?: intent.getLongExtra(ClockDisplayScheduler.EXTRA_END_MILLIS, 0L)
-            val windowRange = endEvent?.window?.formattedRange
-              ?: intent.getStringExtra(ClockDisplayScheduler.EXTRA_WINDOW_RANGE).orEmpty()
+            val windowRange = intent.getStringExtra(ClockDisplayScheduler.EXTRA_WINDOW_RANGE).orEmpty()
+            // Keep the next daily start scheduled, but do not schedule an auto-off.
+            ClockDisplayScheduler.reschedule(appContext, displaySettings, now)
 
-            if (endMillis > now) {
-              ClockDisplayScheduler.scheduleEndOnly(appContext, endMillis, windowRange)
-            } else {
-              ClockDisplayScheduler.reschedule(appContext, displaySettings, now + 60_000L)
-            }
-
-            postDisplayWakeNotification(appContext, endMillis, windowRange)
+            postDisplayWakeNotification(appContext, 0L, windowRange)
             ClockDisplayScheduler.launchDisplayActivity(
               context = appContext,
-              endMillis = endMillis,
+              endMillis = 0L,
               windowRange = windowRange,
               isPreview = false,
             )
