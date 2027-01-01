@@ -197,7 +197,15 @@ class MainActivity : ComponentActivity() {
                     val currentSize = state.appearanceSettings.clockSizeSp
                     viewModel.saveAppearanceSettings(
                       state.appearanceSettings.copy(
-                        clockSizeSp = (currentSize + 8f).coerceAtMost(108f),
+                        clockSizeSp = (currentSize + 12f).coerceAtMost(180f),
+                      ),
+                    )
+                  },
+                  onDecreaseClockSize = {
+                    val currentSize = state.appearanceSettings.clockSizeSp
+                    viewModel.saveAppearanceSettings(
+                      state.appearanceSettings.copy(
+                        clockSizeSp = (currentSize - 12f).coerceAtLeast(40f),
                       ),
                     )
                   },
