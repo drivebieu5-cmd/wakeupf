@@ -159,8 +159,17 @@ fun SettingsAppearanceTab(
           FilterChip(
             selected = selectedCategory == category,
             onClick = { selectedCategory = category },
-            modifier = Modifier.testTag("bg_category_${category.name.lowercase()}"),
-            label = { Text(category.labelVi, style = MaterialTheme.typography.labelMedium) },
+            modifier = Modifier
+              .weight(1f)
+              .testTag("bg_category_${category.name.lowercase()}"),
+            label = {
+              Box(
+                modifier = Modifier.fillMaxWidth(),
+                contentAlignment = Alignment.Center,
+              ) {
+                Text(category.labelVi, style = MaterialTheme.typography.labelMedium)
+              }
+            },
           )
         }
       }
