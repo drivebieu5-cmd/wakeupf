@@ -501,17 +501,18 @@ private fun AlarmEditorCard(
       Text("Tự tắt chuông sau", style = MaterialTheme.typography.labelLarge.copy(color = muted))
       Spacer(modifier = Modifier.height(8.dp))
       val autoStopOptions = listOf(0, 15, 30, 60, 120, 300, 600)
-      androidx.compose.foundation.layout.FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-      ) {
-        autoStopOptions.forEach { seconds ->
-          FilterChip(
-            selected = alarm.autoDismissAfterSeconds == seconds,
-            onClick = { onUpdateAutoStop(seconds) },
-            modifier = Modifier.testTag("auto_stop_${alarm.id}_$seconds"),
-            label = { Text(if (seconds == 0) "Không tự tắt" else if (seconds < 60) "$seconds giây" else "${seconds / 60} phút") },
-          )
+      Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        autoStopOptions.chunked(4).forEach { rowOptions ->
+          Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            rowOptions.forEach { seconds ->
+              FilterChip(
+                selected = alarm.autoDismissAfterSeconds == seconds,
+                onClick = { onUpdateAutoStop(seconds) },
+                modifier = Modifier.testTag("auto_stop_${alarm.id}_$seconds"),
+                label = { Text(if (seconds == 0) "Không tự tắt" else if (seconds < 60) "$seconds giây" else "${seconds / 60} phút") },
+              )
+            }
+          }
         }
       }
       Text(
