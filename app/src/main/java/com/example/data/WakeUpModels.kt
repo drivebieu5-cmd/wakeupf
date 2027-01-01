@@ -142,6 +142,7 @@ data class AlarmConfig(
   val ringtoneUri: String = "",
   val ringtoneName: String = "",
   val playbackMode: RingtonePlaybackMode = RingtonePlaybackMode.FULL_FILE,
+  val autoDismissAfterSeconds: Int = 0,
 ) {
   val formattedTime: String
     get() = "%02d:%02d".format(hour, minute)
@@ -337,6 +338,7 @@ data class WakeUpState(
       hour = 5,
       minute = 30,
       enabled = true,
+      autoDismissAfterSeconds = 30,
     )
 
     fun defaultAlarm2() = AlarmConfig(
@@ -345,6 +347,7 @@ data class WakeUpState(
       hour = 6,
       minute = 0,
       enabled = true,
+      autoDismissAfterSeconds = 0,
     )
   }
 }
