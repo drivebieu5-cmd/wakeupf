@@ -212,6 +212,7 @@ class MainActivity : ComponentActivity() {
                   onPickRingtone = viewModel::updateAlarmRingtone,
                   onClearRingtone = viewModel::clearAlarmRingtoneToDefault,
                   onUpdatePlaybackMode = viewModel::updateAlarmPlaybackMode,
+                  onUpdateAutoStop = viewModel::updateAlarmAutoStop,
                   onTogglePreview = viewModel::togglePreviewRingtone,
                   onTestAlarm = viewModel::testAlarm,
                   onToggleVoiceDismiss = viewModel::setVoiceDismissEnabled,
