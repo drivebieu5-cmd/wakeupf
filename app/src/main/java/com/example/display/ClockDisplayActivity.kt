@@ -220,7 +220,7 @@ private fun ClockDisplayFullScreen(
       DigitalClockDisplay(
         nowMillis = nowMillis,
         appearance = appearance,
-        sizeScale = 1.18f,
+        sizeScale = 1f,
         modifier = Modifier.fillMaxWidth(),
       )
 
