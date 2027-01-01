@@ -87,9 +87,11 @@ class VoiceDismissController(
       }
 
       override fun onBeginningOfSpeech() {
-        if (shouldKeepListening) {
-          _state.value = VoiceListenState.Listening
-        }
+        if (!shouldKeepListening) return
+        shouldKeepListening = false
+        _state.value = VoiceListenState.DismissMatched
+        stopListening()
+        onDismissPhraseDetected()
       }
 
       override fun onRmsChanged(rmsdB: Float) = Unit
@@ -164,16 +166,8 @@ class VoiceDismissController(
     val list = matches.orEmpty()
     if (list.isNotEmpty()) {
       _state.value = VoiceListenState.Heard(list.first())
-      // Partial hypotheses can change while the user is still speaking
-      // (e.g. "tôi biết rồi" temporarily appears as "tắt"). Only trust the
-      // final primary recognition result.
-      if (isFinal && AlarmTimeCalculator.matchesDismissPhrase(list)) {
-        shouldKeepListening = false
-        _state.value = VoiceListenState.DismissMatched
-        stopListening()
-        onDismissPhraseDetected()
-        return
-      }
+      // Speech onset is handled by onBeginningOfSpeech(). Do not require
+      // any transcript or recognized keyword to dismiss the alarm.
     }
     if (isFinal && shouldKeepListening) {
       scheduleRestart(400L)
