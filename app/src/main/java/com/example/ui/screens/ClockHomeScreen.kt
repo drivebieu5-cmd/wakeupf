@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -24,6 +25,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Alarm
 import androidx.compose.material.icons.rounded.AlarmOff
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.WarningAmber
@@ -61,6 +63,7 @@ fun ClockHomeScreen(
   onOpenAlarms: () -> Unit,
   onOpenPermissions: () -> Unit,
   onIncreaseClockSize: () -> Unit,
+  onDecreaseClockSize: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   val appearance = state.appearanceSettings
@@ -189,42 +192,64 @@ fun ClockHomeScreen(
       Spacer(modifier = Modifier.height(64.dp))
 
       // Primary Hero Digital Clock (accurate to the second)
-      DigitalClockDisplay(
-        nowMillis = nowMillis,
-        appearance = appearance,
-        modifier = Modifier
-          .fillMaxWidth()
-          .padding(vertical = 12.dp)
-          .testTag("main_clock_display"),
-      )
+      BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+        val fitScale = (maxWidth.value / (appearance.clockSizeSp * 3.8f)).coerceAtMost(1f)
+        DigitalClockDisplay(
+          nowMillis = nowMillis,
+          appearance = appearance,
+          sizeScale = fitScale,
+          modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 12.dp)
+            .testTag("main_clock_display"),
+        )
+      }
 
-      Surface(
-        onClick = onIncreaseClockSize,
-        shape = CircleShape,
-        color = appearance.accentColor.copy(alpha = 0.16f),
-        border = BorderStroke(1.dp, appearance.accentColor.copy(alpha = 0.42f)),
-        modifier = Modifier.testTag("increase_clock_size_button"),
+      Row(
+        horizontalArrangement = Arrangement.spacedBy(18.dp),
+        verticalAlignment = Alignment.CenterVertically,
       ) {
-        Row(
-          modifier = Modifier.padding(horizontal = 16.dp, vertical = 9.dp),
-          verticalAlignment = Alignment.CenterVertically,
-          horizontalArrangement = Arrangement.spacedBy(6.dp),
+        Surface(
+          onClick = onDecreaseClockSize,
+          shape = CircleShape,
+          color = appearance.accentColor.copy(alpha = 0.12f),
+          border = BorderStroke(1.dp, appearance.accentColor.copy(alpha = 0.38f)),
+          modifier = Modifier
+            .size(58.dp)
+            .testTag("decrease_clock_size_button"),
         ) {
-          Icon(
-            imageVector = Icons.Rounded.Add,
-            contentDescription = "Phóng to đồng hồ",
-            tint = appearance.accentColor,
-            modifier = Modifier.size(19.dp),
-          )
-          Text(
-            text = "Phóng to",
-            style = MaterialTheme.typography.labelMedium.copy(
-              color = appearance.accentColor,
-              fontWeight = FontWeight.SemiBold,
-            ),
-          )
+          Box(contentAlignment = Alignment.Center) {
+            Icon(
+              imageVector = Icons.Rounded.Remove,
+              contentDescription = "Thu nhỏ đồng hồ",
+              tint = appearance.accentColor,
+              modifier = Modifier.size(30.dp),
+            )
+          }
+        }
+        Surface(
+          onClick = onIncreaseClockSize,
+          shape = CircleShape,
+          color = appearance.accentColor.copy(alpha = 0.18f),
+          border = BorderStroke(1.dp, appearance.accentColor.copy(alpha = 0.5f)),
+          modifier = Modifier
+            .size(68.dp)
+            .testTag("increase_clock_size_button"),
+        ) {
+          Box(contentAlignment = Alignment.Center) {
+            Icon(
+              imageVector = Icons.Rounded.Add,
+              contentDescription = "Phóng to đồng hồ",
+              tint = appearance.accentColor,
+              modifier = Modifier.size(38.dp),
+            )
+          }
         }
       }
+      Text(
+        text = "Điều chỉnh cỡ số đồng hồ",
+        style = MaterialTheme.typography.labelMedium.copy(color = appearance.textColor.copy(alpha = 0.7f)),
+      )
 
       Spacer(modifier = Modifier.height(56.dp))
 
