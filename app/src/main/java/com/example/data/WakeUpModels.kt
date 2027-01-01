@@ -292,6 +292,7 @@ data class ClockDisplaySettings(
   val accentColorArgb: Long = 0xFFFFB74D,
   val isDarkTheme: Boolean = true,
   val clockFontId: String = ClockFontOption.BARLOW_CONDENSED.id,
+  val clockSizeSp: Float = 110f,
   val brightnessPercent: Int = 15,
   val landscapeMode: Boolean = false,
 ) {
@@ -314,6 +315,7 @@ data class ClockDisplaySettings(
       accentColorArgb = accentColorArgb,
       isDarkTheme = isDarkTheme,
       clockFontId = clockFontId,
+      clockSizeSp = clockSizeSp.coerceIn(40f, 220f),
     )
 }
 
