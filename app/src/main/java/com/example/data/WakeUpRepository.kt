@@ -74,6 +74,7 @@ class WakeUpRepository(private val context: Context) {
     val DISP_ACCENT_COLOR = longPreferencesKey("display_accent_color_argb")
     val DISP_IS_DARK = booleanPreferencesKey("display_is_dark_theme")
     val DISP_CLOCK_FONT = stringPreferencesKey("display_clock_font_id")
+    val DISP_CLOCK_SIZE = floatPreferencesKey("display_clock_size_sp")
     val DISP_BRIGHTNESS = intPreferencesKey("display_brightness_percent")
     val DISP_LANDSCAPE = booleanPreferencesKey("display_landscape_mode")
   }
@@ -154,6 +155,7 @@ class WakeUpRepository(private val context: Context) {
       prefs[Keys.DISP_ACCENT_COLOR] = settings.accentColorArgb
       prefs[Keys.DISP_IS_DARK] = settings.isDarkTheme
       prefs[Keys.DISP_CLOCK_FONT] = settings.clockFontId
+      prefs[Keys.DISP_CLOCK_SIZE] = settings.clockSizeSp.coerceIn(40f, 220f)
       prefs[Keys.DISP_BRIGHTNESS] = settings.brightnessPercent.coerceIn(1, 100)
       prefs[Keys.DISP_LANDSCAPE] = settings.landscapeMode
     }
@@ -218,6 +220,7 @@ class WakeUpRepository(private val context: Context) {
         accentColorArgb = this[Keys.DISP_ACCENT_COLOR] ?: 0xFFFFB74D,
         isDarkTheme = this[Keys.DISP_IS_DARK] ?: true,
         clockFontId = this[Keys.DISP_CLOCK_FONT] ?: ClockFontOption.BARLOW_CONDENSED.id,
+        clockSizeSp = (this[Keys.DISP_CLOCK_SIZE] ?: 110f).coerceIn(40f, 220f),
         brightnessPercent = (this[Keys.DISP_BRIGHTNESS] ?: 15).coerceIn(1, 100),
         landscapeMode = this[Keys.DISP_LANDSCAPE] ?: false,
       ),
