@@ -30,6 +30,7 @@ class WakeUpRepository(private val context: Context) {
     val A1_URI = stringPreferencesKey("alarm1_ringtone_uri")
     val A1_NAME = stringPreferencesKey("alarm1_ringtone_name")
     val A1_MODE = stringPreferencesKey("alarm1_playback_mode")
+    val A1_AUTO_STOP = intPreferencesKey("alarm1_auto_stop_seconds")
 
     // Alarm 2 (default 06:00)
     val A2_LABEL = stringPreferencesKey("alarm2_label")
@@ -39,6 +40,7 @@ class WakeUpRepository(private val context: Context) {
     val A2_URI = stringPreferencesKey("alarm2_ringtone_uri")
     val A2_NAME = stringPreferencesKey("alarm2_ringtone_name")
     val A2_MODE = stringPreferencesKey("alarm2_playback_mode")
+    val A2_AUTO_STOP = intPreferencesKey("alarm2_auto_stop_seconds")
 
     // Crescendo volume
     val VOL_CRESCENDO = booleanPreferencesKey("vol_crescendo_enabled")
@@ -95,6 +97,7 @@ class WakeUpRepository(private val context: Context) {
         prefs[Keys.A1_URI] = alarm.ringtoneUri
         prefs[Keys.A1_NAME] = alarm.ringtoneName
         prefs[Keys.A1_MODE] = alarm.playbackMode.key
+        prefs[Keys.A1_AUTO_STOP] = alarm.autoDismissAfterSeconds.coerceIn(0, 3600)
       } else {
         prefs[Keys.A2_LABEL] = alarm.label
         prefs[Keys.A2_HOUR] = alarm.hour.coerceIn(0, 23)
@@ -103,6 +106,7 @@ class WakeUpRepository(private val context: Context) {
         prefs[Keys.A2_URI] = alarm.ringtoneUri
         prefs[Keys.A2_NAME] = alarm.ringtoneName
         prefs[Keys.A2_MODE] = alarm.playbackMode.key
+        prefs[Keys.A2_AUTO_STOP] = alarm.autoDismissAfterSeconds.coerceIn(0, 3600)
       }
     }
   }
@@ -171,6 +175,7 @@ class WakeUpRepository(private val context: Context) {
         ringtoneUri = this[Keys.A1_URI] ?: default1.ringtoneUri,
         ringtoneName = this[Keys.A1_NAME] ?: default1.ringtoneName,
         playbackMode = RingtonePlaybackMode.fromKey(this[Keys.A1_MODE]),
+        autoDismissAfterSeconds = (this[Keys.A1_AUTO_STOP] ?: default1.autoDismissAfterSeconds).coerceIn(0, 3600),
       ),
       alarm2 = AlarmConfig(
         id = WakeUpState.ALARM_ID_2,
@@ -181,6 +186,7 @@ class WakeUpRepository(private val context: Context) {
         ringtoneUri = this[Keys.A2_URI] ?: default2.ringtoneUri,
         ringtoneName = this[Keys.A2_NAME] ?: default2.ringtoneName,
         playbackMode = RingtonePlaybackMode.fromKey(this[Keys.A2_MODE]),
+        autoDismissAfterSeconds = (this[Keys.A2_AUTO_STOP] ?: default2.autoDismissAfterSeconds).coerceIn(0, 3600),
       ),
       volumeSettings = VolumeSettings(
         crescendoEnabled = this[Keys.VOL_CRESCENDO] ?: defaultVol.crescendoEnabled,
