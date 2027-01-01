@@ -35,6 +35,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -53,6 +54,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.input.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -84,6 +87,7 @@ fun SettingsDisplayTab(
   onOpenDisplayPreview: () -> Unit,
 ) {
   var editingTime by remember { mutableStateOf<PendingWindowTimeEdit?>(null) }
+  var clockSizeText by remember(settings.clockSizeSp) { mutableStateOf(settings.clockSizeSp.toInt().toString()) }
   val statusText = ClockDisplayScheduleCalculator.formatStatusSummaryVi(settings, nowMillis)
   val previewAppearance = remember(settings) { settings.toAppearanceSettings() }
 
@@ -352,6 +356,30 @@ fun SettingsDisplayTab(
         )
       }
 
+      Spacer(modifier = Modifier.height(14.dp))
+      Text("Kích thước số đồng hồ (sp)", style = MaterialTheme.typography.bodyLarge)
+      Text(
+        "Nhập trực tiếp cỡ chữ từ 40 đến 220. Thay đổi sẽ áp dụng ngay cho đồng hồ toàn màn hình.",
+        style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+      )
+      Spacer(modifier = Modifier.height(8.dp))
+      OutlinedTextField(
+        value = clockSizeText,
+        onValueChange = { raw ->
+          val digits = raw.filter(Char::isDigit).take(3)
+          clockSizeText = digits
+          digits.toIntOrNull()?.takeIf { it in 40..220 }?.let { size ->
+            onUpdateSettings(settings.copy(clockSizeSp = size.toFloat()))
+          }
+        },
+        modifier = Modifier
+          .fillMaxWidth()
+          .testTag("display_clock_size_input"),
+        label = { Text("Cỡ chữ (sp)") },
+        suffix = { Text("sp") },
+        singleLine = true,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+      )
       Spacer(modifier = Modifier.height(14.dp))
       Text("Màu số đồng hồ", style = MaterialTheme.typography.bodyLarge)
       Spacer(modifier = Modifier.height(8.dp))
