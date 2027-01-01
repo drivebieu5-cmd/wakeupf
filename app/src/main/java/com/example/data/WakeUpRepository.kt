@@ -129,7 +129,7 @@ class WakeUpRepository(private val context: Context) {
       prefs[Keys.ACCENT_COLOR] = settings.accentColorArgb
       prefs[Keys.CLOCK_FONT] = settings.clockFontId
       prefs[Keys.DATE_FONT] = settings.dateFontId
-      prefs[Keys.CLOCK_SIZE] = settings.clockSizeSp.coerceIn(40f, 108f)
+      prefs[Keys.CLOCK_SIZE] = settings.clockSizeSp.coerceIn(40f, 180f)
       prefs[Keys.DATE_SIZE] = settings.dateSizeSp.coerceIn(13f, 26f)
       prefs[Keys.TEXT_COLOR] = settings.textColorArgb
       prefs[Keys.FONT_WEIGHT] = settings.fontWeightLevel.coerceIn(0, 5)
@@ -201,7 +201,7 @@ class WakeUpRepository(private val context: Context) {
         accentColorArgb = this[Keys.ACCENT_COLOR] ?: defaultApp.accentColorArgb,
         clockFontId = this[Keys.CLOCK_FONT] ?: defaultApp.clockFontId,
         dateFontId = this[Keys.DATE_FONT] ?: defaultApp.dateFontId,
-        clockSizeSp = (this[Keys.CLOCK_SIZE] ?: defaultApp.clockSizeSp).coerceIn(40f, 108f),
+        clockSizeSp = (this[Keys.CLOCK_SIZE] ?: defaultApp.clockSizeSp).coerceIn(40f, 180f),
         dateSizeSp = (this[Keys.DATE_SIZE] ?: defaultApp.dateSizeSp).coerceIn(13f, 26f),
         textColorArgb = this[Keys.TEXT_COLOR] ?: defaultApp.textColorArgb,
         fontWeightLevel = (this[Keys.FONT_WEIGHT] ?: defaultApp.fontWeightLevel).coerceIn(0, 5),
