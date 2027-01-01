@@ -30,6 +30,8 @@ class VoiceDismissController(
   private var speechRecognizer: SpeechRecognizer? = null
   private var shouldKeepListening = false
   private var restartRunnable: Runnable? = null
+  private var speechConfirmationRunnable: Runnable? = null
+  private var speechCandidate = false
 
   private val _state = MutableStateFlow<VoiceListenState>(VoiceListenState.Idle)
   val state: StateFlow<VoiceListenState> = _state.asStateFlow()
@@ -51,6 +53,9 @@ class VoiceDismissController(
     shouldKeepListening = false
     restartRunnable?.let { mainHandler.removeCallbacks(it) }
     restartRunnable = null
+    speechConfirmationRunnable?.let { mainHandler.removeCallbacks(it) }
+    speechConfirmationRunnable = null
+    speechCandidate = false
     mainHandler.post {
       speechRecognizer?.let { recognizer ->
         runCatching { recognizer.stopListening() }
@@ -87,19 +92,33 @@ class VoiceDismissController(
       }
 
       override fun onBeginningOfSpeech() {
-        if (!shouldKeepListening) return
-        shouldKeepListening = false
-        _state.value = VoiceListenState.DismissMatched
-        stopListening()
-        onDismissPhraseDetected()
+        if (!shouldKeepListening || speechCandidate) return
+        // Do not dismiss just because the recognizer/microphone became active.
+        // Wait briefly after a genuine speech-start callback to filter startup
+        // noise and short audio glitches. No keyword or transcript is required.
+        speechCandidate = true
+        val confirmation = Runnable {
+          if (shouldKeepListening && speechCandidate) {
+            confirmSpeechAndDismiss()
+          }
+        }
+        speechConfirmationRunnable = confirmation
+        mainHandler.postDelayed(confirmation, 650L)
       }
 
       override fun onRmsChanged(rmsdB: Float) = Unit
       override fun onBufferReceived(buffer: ByteArray?) = Unit
-      override fun onEndOfSpeech() = Unit
+      override fun onEndOfSpeech() {
+        if (shouldKeepListening && speechCandidate) {
+          confirmSpeechAndDismiss()
+        }
+      }
 
       override fun onError(error: Int) {
         if (!shouldKeepListening) return
+        speechConfirmationRunnable?.let { mainHandler.removeCallbacks(it) }
+        speechConfirmationRunnable = null
+        speechCandidate = false
         when (error) {
           SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> {
             shouldKeepListening = false
@@ -159,6 +178,17 @@ class VoiceDismissController(
     }.onFailure {
       scheduleRestart(1_200L)
     }
+  }
+
+  private fun confirmSpeechAndDismiss() {
+    if (!shouldKeepListening) return
+    shouldKeepListening = false
+    speechCandidate = false
+    speechConfirmationRunnable?.let { mainHandler.removeCallbacks(it) }
+    speechConfirmationRunnable = null
+    _state.value = VoiceListenState.DismissMatched
+    stopListening()
+    onDismissPhraseDetected()
   }
 
   private fun handleMatches(matches: List<String>?, isFinal: Boolean) {
