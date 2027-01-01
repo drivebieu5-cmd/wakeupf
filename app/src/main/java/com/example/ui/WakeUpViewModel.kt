@@ -153,6 +153,13 @@ class WakeUpViewModel(application: Application) : AndroidViewModel(application) 
     }
   }
 
+  fun updateAlarmAutoStop(alarmId: Int, seconds: Int) {
+    viewModelScope.launch {
+      val current = repository.getCurrentState().alarmById(alarmId)
+      repository.saveAlarm(current.copy(autoDismissAfterSeconds = seconds.coerceIn(0, 3600)))
+    }
+  }
+
   fun updateAlarmPlaybackMode(alarmId: Int, mode: RingtonePlaybackMode) {
     viewModelScope.launch {
       val current = repository.getCurrentState().alarmById(alarmId)
