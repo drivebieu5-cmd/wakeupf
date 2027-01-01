@@ -81,6 +81,7 @@ fun AlarmsScreen(
   onPickRingtone: (Int, Uri) -> Unit,
   onClearRingtone: (Int) -> Unit,
   onUpdatePlaybackMode: (Int, RingtonePlaybackMode) -> Unit,
+  onUpdateAutoStop: (Int, Int) -> Unit,
   onTogglePreview: (AlarmConfig) -> Unit,
   onTestAlarm: (AlarmConfig) -> Unit,
   onToggleVoiceDismiss: (Boolean) -> Unit,
@@ -144,6 +145,7 @@ fun AlarmsScreen(
           },
           onClearAudioFile = { onClearRingtone(alarm.id) },
           onSelectPlaybackMode = { mode -> onUpdatePlaybackMode(alarm.id, mode) },
+          onUpdateAutoStop = { seconds -> onUpdateAutoStop(alarm.id, seconds) },
           onTogglePreview = { onTogglePreview(alarm) },
           onTestAlarm = { onTestAlarm(alarm) },
         )
@@ -190,7 +192,7 @@ fun AlarmsScreen(
                 ),
               )
               Text(
-                text = "Nói \"Tôi biết rồi\" để dừng chuông ngay lập tức",
+                text = "Chỉ cần phát hiện tiếng nói là dừng chuông, không cần nhận dạng từ",
                 style = MaterialTheme.typography.bodyMedium.copy(
                   color = MaterialTheme.colorScheme.onSurfaceVariant,
                 ),
@@ -290,6 +292,7 @@ private fun AlarmEditorCard(
   onSelectAudioFile: () -> Unit,
   onClearAudioFile: () -> Unit,
   onSelectPlaybackMode: (RingtonePlaybackMode) -> Unit,
+  onUpdateAutoStop: (Int) -> Unit,
   onTogglePreview: () -> Unit,
   onTestAlarm: () -> Unit,
 ) {
@@ -493,6 +496,29 @@ private fun AlarmEditorCard(
           )
         }
       }
+
+      Spacer(modifier = Modifier.height(14.dp))
+      Text("Tự tắt chuông sau", style = MaterialTheme.typography.labelLarge.copy(color = muted))
+      Spacer(modifier = Modifier.height(8.dp))
+      val autoStopOptions = listOf(0, 15, 30, 60, 120, 300, 600)
+      androidx.compose.foundation.layout.FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+      ) {
+        autoStopOptions.forEach { seconds ->
+          FilterChip(
+            selected = alarm.autoDismissAfterSeconds == seconds,
+            onClick = { onUpdateAutoStop(seconds) },
+            modifier = Modifier.testTag("auto_stop_${alarm.id}_$seconds"),
+            label = { Text(if (seconds == 0) "Không tự tắt" else if (seconds < 60) "$seconds giây" else "${seconds / 60} phút") },
+          )
+        }
+      }
+      Text(
+        if (alarm.autoDismissAfterSeconds == 0) "Chuông chỉ dừng khi có tiếng nói hoặc bạn bấm tắt."
+        else "Chuông tự dừng sau ${if (alarm.autoDismissAfterSeconds < 60) "${alarm.autoDismissAfterSeconds} giây" else "${alarm.autoDismissAfterSeconds / 60} phút"}.",
+        style = MaterialTheme.typography.bodySmall.copy(color = muted),
+      )
 
       Spacer(modifier = Modifier.height(12.dp))
 
