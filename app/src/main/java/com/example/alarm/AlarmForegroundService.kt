@@ -43,6 +43,7 @@ class AlarmForegroundService : Service() {
   private var crescendoJob: Job? = null
   private var snippetLoopJob: Job? = null
   private var toneLoopJob: Job? = null
+  private var autoStopJob: Job? = null
   private var activeAlarmId: Int = 0
   private var currentGain: Float = 0.1f
 
@@ -147,6 +148,13 @@ class AlarmForegroundService : Service() {
       startVibration()
       startAudioPlayback(alarmConfig.ringtoneUri, alarmConfig.playbackMode)
       startCrescendoRamp(volumeSettings)
+      autoStopJob?.cancel()
+      if (alarmConfig.autoDismissAfterSeconds > 0) {
+        autoStopJob = serviceScope.launch {
+          delay(alarmConfig.autoDismissAfterSeconds * 1_000L)
+          dismissAndStop()
+        }
+      }
     }
   }
 
@@ -419,6 +427,8 @@ class AlarmForegroundService : Service() {
   }
 
   private fun stopPlaybackResources() {
+    autoStopJob?.cancel()
+    autoStopJob = null
     crescendoJob?.cancel()
     crescendoJob = null
     snippetLoopJob?.cancel()
