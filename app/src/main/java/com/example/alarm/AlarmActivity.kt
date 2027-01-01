@@ -66,6 +66,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.example.MainActivity
+import com.example.display.ClockDisplayRuntimeState
 import com.example.data.AppearanceSettings
 import com.example.data.WakeUpRepository
 import com.example.ui.components.DigitalClockDisplay
@@ -187,6 +188,14 @@ class AlarmActivity : ComponentActivity() {
   }
 
   private fun finishAndReturnToClock() {
+    // If the dedicated always-on clock screen is already underneath this alarm,
+    // simply close the alarm activity and reveal it again. Do not replace it
+    // with MainActivity or stop the clock display.
+    if (ClockDisplayRuntimeState.isDisplayOpen.value) {
+      finish()
+      return
+    }
+
     val homeIntent = Intent(this, MainActivity::class.java).apply {
       flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
     }
